@@ -1,0 +1,324 @@
+/* --------------------
+   Global Styles & Variables
+   -------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --text-dark: #343a40;
+    --text-light: #6c757d;
+    --accent-blue: #007bff;
+    --accent-dark-blue: #0056b3;
+    --border-light: #e9ecef;
+    --shadow-subtle: rgba(0, 0, 0, 0.08);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------
+   Animations
+   -------------------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-section { animation: fadeIn 0.8s ease-out forwards; }
+
+/* --------------------
+   Header & Navigation
+   -------------------- */
+.header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-light);
+    padding: 1.2rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px var(--shadow-subtle);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.nav__link {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-blue);
+    transition: width 0.3s ease-out;
+}
+
+.nav__link:hover {
+    color: var(--accent-blue);
+    transform: translateY(-2px);
+}
+
+.nav__link:hover::after { width: 100%; }
+.nav__link--active { color: var(--accent-blue); font-weight: 600; }
+.nav__link--active::after { width: 100%; }
+
+/* --------------------
+   Mobile Navigation Styles
+   -------------------- */
+.nav-toggle {
+    display: none;
+    position: absolute;
+    right: 2rem;
+    z-index: 2000;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 0.5em;
+}
+
+.hamburger {
+    display: block;
+    position: relative;
+    width: 2em;
+    height: 3px;
+    background: var(--text-dark);
+    transition: transform 250ms ease-in-out;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--text-dark);
+    transition: transform 250ms ease-in-out, opacity 250ms linear;
+}
+
+.hamburger::before { top: -8px; }
+.hamburger::after { bottom: -8px; }
+
+.nav-open .hamburger { transform: rotate(.625turn); }
+.nav-open .hamburger::before { transform: rotate(90deg) translateX(8px); }
+.nav-open .hamburger::after { opacity: 0; }
+
+/* --------------------
+   Main Content & General Styles
+   -------------------- */
+.main-content { max-width: 960px; margin: 4rem auto; padding: 0 2rem; }
+
+.page-title {
+    font-family: var(--font-heading);
+    font-size: 3.2rem;
+    text-align: center;
+    margin-bottom: 3.5rem;
+    color: var(--text-dark);
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.page-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--accent-blue);
+    border-radius: 2px;
+}
+
+/* --------------------
+   Homepage Specific
+   -------------------- */
+.home-section { text-align: center; padding: 6rem 1rem; border-radius: 12px; }
+.home__title { font-family: var(--font-heading); font-size: 4.8rem; margin-bottom: 1.5rem; }
+.home__subtitle { font-size: 1.35rem; color: var(--text-light); margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+/* --------------------
+   About Page
+   -------------------- */
+.about-section { display: flex; align-items: center; gap: 3rem; background-color: var(--bg-secondary); padding: 3rem; border-radius: 12px; box-shadow: 0 8px 25px var(--shadow-subtle); }
+.about-pfp { width: 250px; height: 250px; border-radius: 10%; object-fit: cover; border: 5px solid var(--bg-secondary); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.about-text p { font-size: 1.1rem; text-align: justify; line-height: 1.8; }
+
+/* --------------------
+   Resume Page
+   -------------------- */
+.download-resume { text-align: center; margin-bottom: 3rem; }
+.resume-button { display: inline-block; background-color: var(--accent-blue); color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); }
+.resume-button:hover { background-color: var(--accent-dark-blue); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4); }
+
+/* --------------------
+   Project & Blog Cards
+   -------------------- */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.card { background-color: var(--bg-secondary); border-radius: 12px; box-shadow: 0 8px 25px var(--shadow-subtle); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12); }
+.card__image { width: 100%; height: 200px; object-fit: cover; }
+.card__content { padding: 1.5rem; }
+.card__title { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1rem; }
+.card__description { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+.card__description li { margin-bottom: 0.5rem; }
+.card__button { display: inline-block; background-color: var(--accent-blue); color: white; text-decoration: none; padding: 0.7rem 1.5rem; border-radius: 6px; font-weight: 500; transition: background-color 0.3s ease; }
+.card__button:hover { background-color: var(--accent-dark-blue); }
+
+/* --------------------
+   Contact Page
+   -------------------- */
+.contact-section { text-align: center; padding: 3rem; background: var(--bg-secondary); border-radius: 12px; box-shadow: 0 8px 25px var(--shadow-subtle); }
+.contact-info { display: flex; flex-direction: column; gap: 1.5rem; max-width: 500px; margin: 0 auto; }
+
+.contact-item {
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.contact-item svg {
+    width: 24px;
+    height: 24px;
+    fill: #000000; /* Black icon color */
+}
+
+.contact-link {
+    color: #343a40; /* Dark text color */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: #000000; /* Black on hover */
+    text-decoration: underline;
+}
+
+
+/* --------------------
+   Footer
+   -------------------- */
+.footer { text-align: center; padding: 2rem 1rem; margin-top: 4rem; background-color: var(--bg-secondary); border-top: 1px solid var(--border-light); font-size: 0.9rem; color: var(--text-light); }
+
+/* --------------------
+   Responsive Design
+   -------------------- */
+@media screen and (max-width: 768px) {
+    .nav-toggle { display: block; }
+    .nav {
+        position: fixed;
+        top: 0; right: 0; bottom: 0; left: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(5px);
+        transform: translateX(100%);
+        transition: transform 250ms cubic-bezier(.5, 0, .5, 1);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+    }
+    .nav-open .nav { transform: translateX(0); }
+    .nav__link { font-size: 1.5rem; font-weight: 600; }
+    .nav-open { overflow: hidden; }
+
+    .main-content { margin: 2rem auto; padding: 0 1rem; }
+    .home-section { padding: 4rem 1rem; }
+    .home__title { font-size: 3.2rem; }
+    .home__subtitle { font-size: 1.1rem; }
+    .page-title { font-size: 2.5rem; margin-bottom: 2.5rem; }
+    .about-section { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+    .about-pfp { width: 180px; height: 180px; }
+    .card__content { padding: 1.5rem; }
+}
+
+@media screen and (max-width: 480px) {
+    .home__title { font-size: 2.5rem; }
+    .page-title { font-size: 2rem; }
+    .contact-item { font-size: 1rem; flex-direction: column; gap: 0.5rem; }
+}
+
+/* --------------------
+   Homepage Bubble Animation
+   -------------------- */
+.home-section {
+    position: relative; /* Required for positioning the bubbles */
+    overflow: hidden;   /* Keeps bubbles contained within the section */
+}
+
+.home-section::before,
+.home-section::after {
+    content: '';
+    position: absolute;
+    background: rgba(0, 123, 255, 0.08); /* Subtle blue, matching your accent color */
+    border-radius: 50%;
+    z-index: 0; /* Places bubbles behind the text */
+    animation: float 25s infinite linear;
+}
+
+.home-section::before {
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    left: -50px;
+}
+
+.home-section::after {
+    width: 300px;
+    height: 300px;
+    bottom: -100px;
+    right: -80px;
+    animation-duration: 35s; /* Slower animation for variety */
+}
+
+/* The floating animation */
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(0) rotate(360deg);
+    }
+}
+
+/* Ensure text stays on top of the bubbles */
+.home__title,
+.home__subtitle {
+    position: relative;
+    z-index: 1;
+}
